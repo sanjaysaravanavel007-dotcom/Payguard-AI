@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081426"><title>PayGuard AI — Payment Security</title>
+<style>
+:root{--bg:#081426;--panel:#10243b;--panel2:#132d49;--line:#23415e;--text:#edf5ff;--muted:#91a9c2;--cyan:#46d4e7;--blue:#4b9fff;--green:#42d99a;--amber:#f5bd58;--red:#ff687e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#183b5d 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+aside{position:fixed;inset:0 auto 0 0;width:248px;padding:22px 15px;background:#0b1d32;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:3}.brand{display:flex;align-items:center;gap:11px;padding:3px 8px 28px}.shield{width:42px;height:48px}.brand b{font-size:19px}.brand b span{color:var(--cyan)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px;text-transform:uppercase}.navlabel{padding:10px 12px;color:#6e8ba8;font-size:10px;letter-spacing:1.6px;text-transform:uppercase}.nav{display:grid;gap:6px}.nav button{border:1px solid transparent;background:none;color:#a7bad0;text-align:left;padding:12px;border-radius:10px}.nav button:hover,.nav button.active{background:#153451;color:white;border-color:#285578}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}.system{margin-top:auto;border:1px solid #24516a;background:#102d43;padding:13px;border-radius:11px;font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px}
+main{margin-left:248px;padding:26px 30px;max-width:1700px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:1.7px;text-transform:uppercase;font-weight:700}.top h1{font-size:25px;margin:3px 0}.status{border:1px solid #245b55;background:#10332f;color:#83e9c1;border-radius:30px;padding:7px 12px;font-size:11px}.page{display:none}.page.active{display:block}.welcome{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}.welcome h2{font-size:19px;margin:0 0 3px}.muted,.subtle{color:var(--muted)}.muted{font-size:12px}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:linear-gradient(145deg,#122b45,#0e2035);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0;box-shadow:0 15px 35px #0002}.statlabel{color:var(--muted);font-size:12px}.stat{font-size:28px;font-weight:800;margin:8px 0 0}.subtle{font-size:11px}.twocol{grid-template-columns:1.3fr 1fr;margin-top:14px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.head h3,.card h3{font-size:14px;margin:0}.riskrow{display:grid;grid-template-columns:75px 1fr 25px;gap:10px;align-items:center;margin:13px 0;font-size:12px}.track,.meter{height:8px;background:#223c56;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px}.safe{background:var(--green)}.low{background:var(--blue)}.medium{background:var(--amber)}.high{background:#ff936e}.critical{background:var(--red)}.pill{display:inline-block;border-radius:30px;padding:4px 9px;font-size:10px;font-weight:800;background:#293f56}.pill.Safe{background:#123e37;color:#70e5b7}.pill.Low{background:#173c5d;color:#8ac8ff}.pill.Medium{background:#49391d;color:#ffda8c}.pill.High,.pill.Critical{background:#4b2532;color:#ff9bac}.notice{padding:11px;border:1px solid #66542d;background:#302918;color:#f4d99b;border-radius:9px;font-size:11px;margin-top:14px}.btn{border:1px solid #315472;background:#183752;color:#eaf5ff;padding:9px 13px;border-radius:9px;font-size:12px;font-weight:650}.btn.primary{background:linear-gradient(100deg,#287bd1,#218eae);border-color:#348fca}.btn:disabled{opacity:.6;cursor:wait}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #203b55;font-size:12px;white-space:nowrap}th{font-size:10px;color:#83a0bb;text-transform:uppercase;letter-spacing:1px}.search{max-width:280px}input,select,textarea{width:100%;padding:10px;background:#091a2c;border:1px solid #2a4864;color:var(--text);border-radius:8px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue)}.formgrid{grid-template-columns:1.2fr .8fr}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.field{margin:10px 0}.field label{display:block;font-size:11px;color:#a4b9ce;margin-bottom:6px}textarea{min-height:75px}.actions{display:flex;gap:8px;margin-top:12px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.detail{background:#0a1c2e;border:1px solid #203b55;padding:11px;border-radius:8px}.detail small{display:block;color:var(--muted);font-size:10px}.detail b{display:block;margin-top:4px;font-size:15px}.score{font-size:46px;font-weight:850}.signal{margin:7px 0;padding:9px 11px;border-left:3px solid var(--cyan);background:#0a1c2e;border-radius:5px;font-size:12px}.empty{text-align:center;padding:20px;color:var(--muted)}
+.hardware-grid{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:12px;
+ margin-top:14px;
+}
+
+.hardware-item{
+ background:#0a1c2e;
+ border:1px solid #203b55;
+ border-radius:10px;
+ padding:14px;
+ min-width:0;
+}
+
+.hardware-item small{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+}
+
+.hardware-item b{
+ display:block;
+ font-size:20px;
+ margin-top:7px;
+ overflow-wrap:anywhere;
+}
+
+.hardware-online{color:var(--green)}
+.hardware-offline{color:var(--red)}
+
+@media(max-width:900px){
+ .hardware-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1000px){aside{width:215px}main{margin-left:215px;padding:22px}.stats{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}}
+@media(max-width:680px){aside{position:relative;width:auto;padding:10px 12px}.brand{padding:0 5px 10px}.navlabel,.system{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px 10px}main{margin:0;padding:18px 13px}.top h1{font-size:20px}.status{display:none}.welcome{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}}
+@media(max-width:430px){.stats,.fields,.detailgrid{grid-template-columns:1fr}.stat{font-size:24px}}
+</style></head>
+<body>
+<aside>
+ <div class="brand"><svg class="shield" viewBox="0 0 64 72" fill="none" aria-label="PayGuard shield"><path d="M32 3 56 12v19c0 17-10 29-24 37C18 60 8 48 8 31V12L32 3Z" fill="#123657" stroke="#54d6f4" stroke-width="2.5"/><path d="m25 35 6 6 12-15" stroke="#75e8d1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>PayGuard <span>AI</span></b><small>Payment intelligence</small></div></div>
+ <div class="navlabel">Workspace</div><nav class="nav">
+ <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="analyse">＋ &nbsp; Analyse payment</button><button data-page="transactions">⇄ &nbsp; Transactions</button><button data-page="people">♙ &nbsp; People & averages</button><button data-page="model">ⓘ &nbsp; Model details</button>
+ </nav><div class="system"><span class="dot"></span><b id="sideStatus">Checking services…</b><div class="muted">Local hybrid analysis environment</div></div>
+</aside>
+<main><header class="top"><div><div class="eyebrow">Payment protection platform</div><h1 id="title">Security overview</h1></div><div class="status" id="status">Checking services</div></header>
+<section class="page active" id="dashboard"></section><section class="page" id="analyse"></section><section class="page" id="transactions"></section><section class="page" id="people"></section><section class="page" id="model"></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const titles={dashboard:'Security overview',analyse:'Analyse payment',transactions:'Transaction monitoring',people:'People & averages',model:'Model intelligence'};let current='dashboard';
+async function api(url,opts={}){
+ const r=await fetch(url,{
+  headers:{'Content-Type':'application/json'},
+  ...opts
+ });
+
+ if(!r.ok){
+  throw new Error(`HTTP ${r.status}`);
+ }
+
+ return r.json();
+}
+async function refreshHardware(){
+
+ const connection = $('#espConnection');
+
+ try {
+
+  const response = await fetch('/api/esp32/status');
+
+  if(!response.ok){
+   throw new Error('ESP32 communication failed');
+  }
+
+  const result = await response.json();
+
+  if(!result.connected){
+   throw new Error('ESP32 offline');
+  }
+
+  const d = result.device || {};
+
+  $('#espConnected').textContent = 'Connected';
+  $('#espConnected').className = 'hardware-online';
+
+  connection.textContent = 'ONLINE';
+  connection.className = 'pill Safe';
+
+  $('#espScore').textContent = d.score ?? '--';
+
+  $('#espLevel').textContent = d.level ?? '--';
+
+  $('#espCase').textContent = d.caseId ?? '--';
+
+  $('#espBuzzer').textContent = d.buzzer ?? '--';
+
+  $('#espUpdated').textContent =
+   'Last updated: ' + new Date().toLocaleTimeString();
+
+ } catch(error) {
+
+  $('#espConnected').textContent = 'Offline';
+  $('#espConnected').className = 'hardware-offline';
+
+  connection.textContent = 'OFFLINE';
+  connection.className = 'pill High';
+
+  $('#espScore').textContent = '--';
+  $('#espLevel').textContent = '--';
+  $('#espCase').textContent = '--';
+  $('#espBuzzer').textContent = '--';
+
+  $('#espUpdated').textContent =
+   'Connection error: ' + error.message;
+  }
+}
+
+function go(p){current=p;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('#title').textContent=titles[p];render();if(p==='dashboard')refreshHardware()}
+$('.nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
+function table(rows){if(!rows.length)return '<div class="empty">No transactions found.</div>';return `<div class="tablewrap"><table><thead><tr><th>Transaction</th><th>Sender / receiver</th><th>Amount</th><th>Rule</th><th>ML</th><th>Risk</th></tr></thead><tbody>${rows.map(t=>`<tr><td><b>${esc(t.id)}</b></td><td>${esc(t.sender)}<br><span class="subtle">to ${esc(t.receiver)}</span></td><td>${money(t.amount)}</td><td>${t.rule_score??'—'}</td><td>${t.ml_score==null?'—':t.ml_score}</td><td><span class="pill ${esc(t.risk_level)}">${t.final_score??'—'} · ${esc(t.risk_level||'Unknown')}</span></td></tr>`).join('')}</tbody></table></div>`}
+function riskBars(rows){let defs=[['Safe',0,20,'safe'],['Low',20,40,'low'],['Medium',40,60,'medium'],['High',60,80,'high'],['Critical',80,101,'critical']];let n=defs.map(d=>rows.filter(t=>+t.final_score>=d[1]&&+t.final_score<d[2]).length),max=Math.max(1,...n);return defs.map((d,i)=>`<div class="riskrow"><span>${d[0]}</span><div class="track"><div class="fill ${d[3]}" style="width:${n[i]/max*100}%"></div></div><b>${n[i]}</b></div>`).join('')}
+async function render(){try{if(current==='dashboard')await dashboard();if(current==='analyse')analysePage();if(current==='transactions')await transactionsPage();if(current==='people')await peoplePage();if(current==='model')await modelPage()}catch(e){$('#'+current).innerHTML=`<div class="card"><h3 style="color:var(--red)">Unable to load section</h3><p class="muted">${esc(e.message)}</p><button class="btn" onclick="render()">Retry</button></div>`}}
+async function dashboard(){let [h,m,t]=await Promise.all([api('/api/health'),api('/api/metrics'),api('/api/transactions')]);let online=!!h.ml?.ok;$('#sideStatus').textContent=online?'ML service online':'ML service offline';$('#status').textContent=online?'Protection services online':'ML service unavailable';let high=t.filter(x=>+x.final_score>=60).length;
+$('#dashboard').innerHTML=`<div class="welcome"><div><h2>Welcome to PayGuard AI</h2><div class="muted">Monitor payment activity and review hybrid risk signals.</div></div><button class="btn primary" onclick="go('analyse')">＋ Analyse a payment</button></div>
+<div class="grid stats">
+ <div class="card"><div class="statlabel">People monitored</div><div class="stat">${m.people_count??0}</div><div class="subtle">Synthetic demo profiles</div></div>
+ <div class="card"><div class="statlabel">Saved transactions</div><div class="stat">${m.transaction_count??0}</div><div class="subtle">Stored in local SQLite</div></div>
+ <div class="card"><div class="statlabel">High-risk analyses</div><div class="stat">${high}</div><div class="subtle">Score 60 or above in returned records</div></div>
+ <div class="card"><div class="statlabel">ML service</div><div class="stat" style="font-size:23px;color:${online?'var(--green)':'var(--red)'}">${online?'Online':'Offline'}</div><div class="subtle">Random Forest + Isolation Forest</div></div>
+</div>
+<div class="card" style="margin-top:14px">
+ <div class="head"><div><h3>ESP32 Hardware Monitor</h3><span class="subtle">Live hardware connection</span></div><span class="pill" id="espConnection">Checking...</span></div>
+ <div class="hardware-grid">
+  <div class="hardware-item"><small>Connection</small><b id="espConnected">Checking...</b></div>
+  <div class="hardware-item"><small>Hardware Risk Score</small><b id="espScore">--</b></div>
+  <div class="hardware-item"><small>Risk Level</small><b id="espLevel">--</b></div>
+  <div class="hardware-item"><small>Case ID</small><b id="espCase">--</b></div>
+  <div class="hardware-item"><small>Buzzer</small><b id="espBuzzer">--</b></div>
+ </div>
+ <div class="subtle" id="espUpdated" style="margin-top:12px">Waiting for ESP32 data...</div>
+</div>
+<div class="grid twocol">
+ <div class="card"><div class="head"><h3>Risk distribution</h3><span class="subtle">Latest ${t.length} records</span></div>${riskBars(t)}</div>
+ <div class="card"><div class="head"><h3>Model health</h3><span class="pill ${online?'Safe':'High'}">${online?'Connected':'Offline'}</span></div><p class="muted">Training rows: <b>${h.ml?.metrics?.rows??'—'}</b></p><p class="muted">Public dataset rows: <b>${h.ml?.metrics?.public_rows??0}</b></p><p class="muted">Model: Random Forest classifier + Isolation Forest anomaly detection.</p><div class="notice">${esc(h.ml?.metrics?.label_caveat||'Start the Python ML service to load the model.')}</div></div>
+</div>
+<div class="card" style="margin-top:14px"><div class="head"><div><h3>Recent transactions</h3><span class="subtle">Latest saved payment analyses</span></div><button class="btn" onclick="go('transactions')">View all →</button></div>${table(t.slice(0,7))}</div>`}
+
+function analysePage(){$('#analyse').innerHTML=`<div class="welcome"><div><h2>Analyse a transaction</h2><div class="muted">Enter simulated transaction details to calculate a prototype risk score.</div></div></div><div class="grid formgrid"><form class="card" id="txform"><h3>Transaction information</h3><div class="field"><label>Sender UPI ID</label><input name="sender" required value="custom.sender@upi"></div><div class="field"><label>Receiver UPI ID</label><input name="receiver" required placeholder="receiver@upi"></div><div class="fields"><div class="field"><label>Amount (₹)</label><input name="amount" type="number" min="1" step=".01" value="7500" required></div><div class="field"><label>Payment app</label><select name="app"><option>Google Pay</option><option>PhonePe</option><option>Paytm</option><option>Other</option></select></div><div class="field"><label>Date and time</label><input name="happened_at" type="datetime-local"></div><div class="field"><label>Status</label><select name="status"><option>Success</option><option>Pending</option><option>Failed</option></select></div></div><div class="field"><label>Payment note (optional)</label><textarea name="message" placeholder="Simulated payment note"></textarea></div><div class="actions"><button class="btn primary" type="submit">Analyse and save</button><button class="btn" type="button" id="example">Generate example</button></div></form><div class="card"><h3>Signals evaluated</h3><p class="muted">Personal average and amount ratio</p><p class="muted">Repeated receiver activity within 24 hours</p><p class="muted">Transaction velocity in the previous hour</p><p class="muted">First-time receiver and message signals</p><p class="muted">Random Forest classification</p><p class="muted">Isolation Forest anomaly signal</p><div class="notice">Use simulated data only. These prototype scores are not verified fraud determinations or calibrated probabilities. If ML is offline, the API reports a rules-only fallback.</div></div></div><div id="result" style="margin-top:14px"></div>`;
+let f=$('#txform');f.elements.happened_at.value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
+$('#example').onclick=()=>{f.elements.sender.value='person'+String(1+Math.floor(Math.random()*100)).padStart(3,'0')+'@upi';f.elements.receiver.value='merchant'+String(1+Math.floor(Math.random()*25)).padStart(2,'0')+'@upi';f.elements.amount.value=Math.round(500+Math.random()*12000);f.elements.message.value='Urgent payment verification'};
+f.onsubmit=async e=>{e.preventDefault();let b=Object.fromEntries(new FormData(f));b.amount=Number(b.amount);b.happened_at=b.happened_at?new Date(b.happened_at).toISOString():new Date().toISOString();let btn=f.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Analysing…';try{let t=await api('/api/transactions',{method:'POST',body:JSON.stringify(b)});$('#result').innerHTML=resultCard(t)}catch(err){$('#result').innerHTML=`<div class="card" style="color:var(--red)">${esc(err.message)}</div>`}finally{btn.disabled=false;btn.textContent='Analyse and save'}}}
+function resultCard(t){let ex=t.explanation||{};return `<div class="card"><div class="head"><h3>Analysis result</h3><span class="subtle">${esc(t.id)}</span></div><div class="grid twocol"><div><div class="score">${t.final_score}<span class="subtle"> /100</span></div><span class="pill ${esc(t.risk_level)}">${esc(t.risk_level)} risk</span><div class="meter" style="margin:13px 0"><div class="fill ${t.final_score>=60?'high':'low'}" style="width:${Math.min(100,t.final_score)}%"></div></div><p class="muted">${money(t.amount)} · Average ${money(t.personal_avg)} · Ratio ${Number(t.amount_ratio).toFixed(2)}×</p></div><div class="detailgrid"><div class="detail"><small>Rule score</small><b>${t.rule_score}/100</b></div><div class="detail"><small>ML score</small><b>${t.ml_score==null?'Unavailable':t.ml_score+'/100'}</b></div><div class="detail"><small>Random Forest</small><b>${t.rf_score??'—'}</b></div><div class="detail"><small>Anomaly signal</small><b>${t.anomaly_score??'—'}</b></div></div></div><h3 style="margin-top:18px">Why it was flagged</h3>${(ex.signals||[]).length?ex.signals.map(s=>`<div class="signal">${esc(s)}</div>`).join(''):'<p class="muted">No rule-based flags.</p>'}<div class="notice">${esc(ex.scoring||'')} ${esc(ex.ml?.caveat||ex.ml?.error||'')}</div></div>`}
+async function transactionsPage(){let t=await api('/api/transactions');$('#transactions').innerHTML=`<div class="welcome"><div><h2>Transaction history</h2><div class="muted">Recent analyses stored in SQLite.</div></div><div class="search"><input id="searchTx" placeholder="Search sender, receiver or ID…"></div></div><div class="card" id="txTable">${table(t)}</div>`;$('#searchTx').oninput=e=>{let q=e.target.value.toLowerCase();$('#txTable').innerHTML=table(t.filter(x=>[x.id,x.sender,x.receiver,x.risk_level].some(v=>String(v||'').toLowerCase().includes(q))))}}
+function peopleTable(p){return p.length?`<div class="tablewrap"><table><thead><tr><th>Sender</th><th>Name</th><th>Successful payments</th><th>Average amount</th><th>Total records</th></tr></thead><tbody>${p.map(x=>`<tr><td>${esc(x.sender)}</td><td>${esc(x.name)}</td><td>${x.successful_count}</td><td>${money(x.average_amount)}</td><td>${x.transaction_count}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No matching people.</div>'}
+async function peoplePage(){let p=await api('/api/people');$('#people').innerHTML=`<div class="welcome"><div><h2>People & personal averages</h2><div class="muted">Synthetic sample senders and successful payment averages.</div></div><div class="search"><input id="searchPeople" placeholder="Search sender or name…"></div></div><div class="card" id="peopleTable">${peopleTable(p)}</div>`;$('#searchPeople').oninput=e=>{let q=e.target.value.toLowerCase();$('#peopleTable').innerHTML=peopleTable(p.filter(x=>[x.sender,x.name].some(v=>String(v||'').toLowerCase().includes(q))))}}
+async function modelPage(){let [h,m]=await Promise.all([api('/api/health'),api('/api/metrics')]),x=h.ml?.metrics||{};$('#model').innerHTML=`<div class="welcome"><div><h2>Hybrid model details</h2><div class="muted">How PayGuard combines rule-based and machine-learning signals.</div></div></div><div class="grid twocol"><div class="card"><h3>Hybrid scoring pipeline</h3><div class="detailgrid" style="margin-top:14px"><div class="detail"><small>Rule engine</small><b>60%</b></div><div class="detail"><small>ML score</small><b>40%</b></div><div class="detail"><small>Random Forest share of ML</small><b>75%</b></div><div class="detail"><small>Anomaly signal share</small><b>25%</b></div></div><p class="muted">If ML is offline, the API uses the rule score only and identifies the fallback.</p></div><div class="card"><h3>Training and evaluation</h3><p class="muted">Training rows: <b>${x.rows??'—'}</b></p><p class="muted">Synthetic rows: <b>${x.synthetic_rows??'—'}</b></p><p class="muted">Public rows: <b>${x.public_rows??0}</b></p><p class="muted">Test ROC-AUC: <b>${x.roc_auc==null?'—':Number(x.roc_auc).toFixed(3)}</b></p><p class="muted">People in database: <b>${m.people_count}</b></p></div></div><div class="card" style="margin-top:14px"><h3>Dataset limitations</h3><p class="muted">Built-in synthetic training labels are generated from simulated anomaly rules. They demonstrate system integration but do not establish real-world fraud detection performance. Public credit-card data has different transaction behaviour and does not provide UPI receiver history.</p><div class="notice">${esc(x.label_caveat||'ML service is not connected.')}</div></div>`}
+render();
+refreshHardware();
+
+setInterval(() => {
+ if(current === 'dashboard'){
+  refreshHardware();
+ }
+}, 3000);
+</script></body></html>

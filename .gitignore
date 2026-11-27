@@ -1,0 +1,18 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+data/*.db
+data/*.db-shm
+data/*.db-wal
+creditcard.csv
+
+.env
+.env.*
+!.env.example
+
+# Backup files
+ml_backup/
+server_backup.js
+public/index_backup.html
+original-ui-reference.html

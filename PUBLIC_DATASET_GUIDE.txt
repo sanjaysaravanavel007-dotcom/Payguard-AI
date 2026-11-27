@@ -1,0 +1,15 @@
+OPTIONAL PUBLIC DATASET: CREDIT CARD FRAUD DETECTION
+
+Source: https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
+
+1. Create/sign in to a Kaggle account and download the dataset according to its current terms.
+2. Extract the file named creditcard.csv into the PayGuard_AI_ML project root.
+3. Stop the ML service if it is running.
+4. In the ML service PowerShell terminal, run:
+   $env:PAYGUARD_PUBLIC_CSV = (Resolve-Path .\creditcard.csv).Path
+5. Delete models\payguard_hybrid.joblib and models\metrics.json if they exist.
+6. Restart the ML service:
+   .\.venv\Scripts\Activate.ps1
+   python -m uvicorn ml.service:app --host 127.0.0.1 --port 8000
+
+The adapter requires Amount, Time and Class columns. It maps the public dataset's binary Class label to the classifier target. Since that dataset does not contain UPI sender/receiver identity, repeated receiver behaviour, or personal transaction histories, those columns are set to neutral proxy values. This is a mixed demonstration training dataset, not a claim that credit-card fraud labels accurately represent UPI fraud. For credible UPI performance, collect an appropriately consented, labelled UPI dataset with real behavioural fields.

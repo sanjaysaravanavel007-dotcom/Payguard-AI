@@ -1,0 +1,47 @@
+{
+  "rows": 10000,
+  "synthetic_rows": 10000,
+  "public_rows": 0,
+  "fraud_label_rows": 759,
+  "normal_label_rows": 9241,
+  "test_rows": 2000,
+  "roc_auc": 0.9999964399635451,
+  "classification_report": {
+    "0": {
+      "precision": 1.0,
+      "recall": 0.9978354978354979,
+      "f1-score": 0.9989165763813651,
+      "support": 1848.0
+    },
+    "1": {
+      "precision": 0.9743589743589743,
+      "recall": 1.0,
+      "f1-score": 0.987012987012987,
+      "support": 152.0
+    },
+    "accuracy": 0.998,
+    "macro avg": {
+      "precision": 0.9871794871794872,
+      "recall": 0.998917748917749,
+      "f1-score": 0.9929647816971761,
+      "support": 2000.0
+    },
+    "weighted avg": {
+      "precision": 0.998051282051282,
+      "recall": 0.998,
+      "f1-score": 0.9980119035893683,
+      "support": 2000.0
+    }
+  },
+  "feature_importance": {
+    "amount": 0.236,
+    "hour": 0.0115,
+    "personal_avg": 0.0141,
+    "amount_ratio": 0.495,
+    "receiver_repeat_24h": 0.0389,
+    "tx_count_1h": 0.077,
+    "receiver_known": 0.1053,
+    "text_flag": 0.0222
+  },
+  "label_caveat": "Synthetic labels are rule-generated proxies, not verified fraud outcomes. Public dataset fields are adapted with proxy behavioural features."
+}
