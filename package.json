@@ -4,6 +4,13 @@
   "private": true,
   "description": "PayGuard AI hybrid transaction risk analysis prototype",
   "main": "server.js",
-  "scripts": {"start": "node server.js", "dev": "node --watch server.js"},
-  "dependencies": {"better-sqlite3": "^11.8.1", "express": "^4.21.2"}
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2",
+    "pg": "^8.23.1"
+  }
 }
