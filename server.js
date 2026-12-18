@@ -16,6 +16,14 @@ db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');
 
 db.exec(`
+  CREATE TABLE IF NOT EXISTS esp32_device_status (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  last_seen_ms INTEGER NOT NULL,
+  score INTEGER NOT NULL DEFAULT 0,
+  level TEXT NOT NULL DEFAULT 'SAFE',
+  case_id TEXT NOT NULL DEFAULT 'WAITING',
+  buzzer TEXT NOT NULL DEFAULT 'OFF'
+  );
 CREATE TABLE IF NOT EXISTS people(
  sender TEXT PRIMARY KEY,
  name TEXT NOT NULL
@@ -290,23 +298,71 @@ app.post(
 );
 
 // Hardware status
-app.get('/api/esp32/status', (_req, res) => {
+// ESP32 heartbeat
+app.post('/api/esp32/heartbeat', requireEsp32Auth, (req, res) => {
+  const { score, level, caseId, buzzer } = req.body || {};
 
- const lastAlert = db.prepare(`
-   SELECT created_at
-   FROM esp32_alerts
-   ORDER BY created_at DESC
-   LIMIT 1
- `).get();
+  const validLevels = [
+    'SAFE', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'
+  ];
 
- res.json({
-   connected: false,
-   mode: 'cloud-polling-not-yet-configured',
-   message: 'The ESP32 must be updated to poll this cloud backend.',
-   lastAlertCreatedAt: lastAlert
-     ? lastAlert.created_at
-     : null
- });
+  const risk = String(level || '').toUpperCase();
+  const buzzerValue = String(buzzer || '').toUpperCase();
+
+  if (
+    !Number.isInteger(score) ||
+    score < 0 || score > 100 ||
+    !validLevels.includes(risk) ||
+    !['ON', 'OFF'].includes(buzzerValue)
+  ) {
+    return res.status(400).json({
+      ok: false,
+      error: 'Invalid heartbeat data'
+    });
+  }
+
+  db.prepare(`
+    INSERT INTO esp32_device_status
+    (id, last_seen_ms, score, level, case_id, buzzer)
+    VALUES (1, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+      last_seen_ms = excluded.last_seen_ms,
+      score = excluded.score,
+      level = excluded.level,
+      case_id = excluded.case_id,
+      buzzer = excluded.buzzer
+  `).run(
+    Date.now(),
+    score,
+    risk,
+    String(caseId || 'UNKNOWN').slice(0, 40),
+    buzzerValue
+  );
+
+  res.json({ ok: true });
+});
+
+// Website hardware status
+app.get('/api/esp32/status', (req, res) => {
+  const device = db.prepare(`
+    SELECT * FROM esp32_device_status
+    WHERE id = 1
+  `).get();
+
+  const connected =
+    !!device && Date.now() - device.last_seen_ms < 30000;
+
+  res.json({
+    connected,
+    mode: 'cloud-heartbeat',
+    score: device?.score ?? null,
+    level: device?.level ?? null,
+    caseId: device?.case_id ?? null,
+    buzzer: device?.buzzer ?? null,
+    lastSeen: device
+      ? new Date(device.last_seen_ms).toISOString()
+      : null
+  });
 });
 
 // ML and backend health
